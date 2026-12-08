@@ -1,92 +1,66 @@
-# Car Wash Management System – Frontend
+# Car Wash Management System
 
-## Project Description
+## Student Information
 
-The Car Wash Management System is a web-based application designed to simplify and manage daily car wash operations. It provides an interface for managing customers, wash packages, washers, wash bays, and wash jobs.
+- **Names:** Iradukunda christian kelly
+- **Student ID:** 22985
 
-This repository contains the frontend application built with React.js and integrated with a Spring Boot backend.
+## Project Name
+
+Car Wash Management System
+
+## Backend Repository
+
+[Car Wash System Backend](https://github.com/kelly-christian/car-wash-system-backend)
 
 ## Technologies Used
 
 - React.js
 - JavaScript
 - Vite
-- HTML5
-- CSS3
-- Tailwind CSS
-- Axios
-- React Router
-- React Hot Toast / Sonner (if used)
-
-## Main Features
-
-- **Customer Management:** Register, view, update, and delete customers.
-- **Wash Package Management:** Manage available car wash packages.
-- **Washer Management:** Manage washers and their assigned responsibilities.
-- **Wash Bay Management:** Manage wash bays and their availability.
-- **Wash Job Management:** Manage car wash jobs and their statuses.
-- Job Charge Management: Manage charges associated with completed wash jobs.
-- **Dashboard:** View important information about car wash operations.
-
-## Backend Integration
-
-The frontend communicates with a RESTful API developed using:
-
 - Java
 - Spring Boot
-- Spring Data JPA
 - PostgreSQL
 
-## Getting Started
+## How to Run the Applications
 
-### Prerequisites
+### 1. Run the Backend Application
 
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-
-### Installation
-
-1. Clone the repository:
+1. Clone the backend repository:
 
    ```bash
-   git clone https://github.com/kelly-christian/car-wash-system-frontend.git
+   git clone https://github.com/kelly-christian/car-wash-system-backend.git
    ```
 
-2. Navigate to the project directory:
+2. Open the project in your IDE.
+3. Configure your PostgreSQL database.
+4. Run the Spring Boot application.
 
-   ```bash
-   cd car-wash-system-frontend
-   ```
+The backend runs at:
 
-3. Install dependencies:
+`http://localhost:8080`
+
+### 2. Run the Frontend Application
+
+1. Clone the frontend repository.
+2. Open the project in VS Code.
+3. Open the terminal.
+4. Install the dependencies:
 
    ```bash
    npm install
    ```
 
-4. Start the development server:
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. Open the application in your browser:
+The frontend runs at:
 
-   ```text
-   http://localhost:5173
-   ```
+`http://localhost:5173`
 
-## Project Status
 
-Frontend development completed.
 
-## Author
 
-Kelly Christian
-
-## License
-
-This project is developed for educational purposes.
