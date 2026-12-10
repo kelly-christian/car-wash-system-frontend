@@ -182,3 +182,14 @@
     border-right-color: var(--border);
   }
 }
+
+nav a{
+  text-decoration:none;
+  color: wheat;
+  padding: 8px;
+}
+
+nav a.active{
+  color: rgb(203, 122, 122);
+  font-weight: bold;
+}
