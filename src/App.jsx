@@ -3,13 +3,13 @@ import { Route, Routes } from 'react-router'
 import './App.css'
 import HomePage from './pages/HomePage'
 import Layout from './components/Layout'
-import Customer from './pages/Customer'
 import JobCharge from './pages/JobCharge'
 import WashBay from './pages/WashBay'
 import Washer from './pages/Washer'
 import WashJob from './pages/WashJob'
 import WashPackage from './pages/WashPackage'
 import NotFoundPage from './pages/NotFoundPage'
+import CustomerPage from './pages/CustomerPage'
 
 function App() {
   
@@ -19,7 +19,7 @@ function App() {
     <Routes>
       <Route path='/' element={<Layout/>}>
         <Route index element={<HomePage/>}/>
-        <Route path='customers' element={<Customer/>}/>
+        <Route path='customers' element={<CustomerPage/>}/>
         <Route path='job-charges' element={<JobCharge/>}/>
         <Route path='wash-bays' element={<WashBay/>}/>
         <Route path='washers' element={<Washer/>}/>
