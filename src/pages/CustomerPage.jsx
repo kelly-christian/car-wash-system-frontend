@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { createCustomer, deleteCustomer, getAllCustomers, updateCustomer } from '../services/customerService';
+import { createCustomer, deleteCustomer, getAllCustomers, getCustomerByLastName, updateCustomer } from '../services/customerService';
 
 function CustomerPage() {
     const[customers,setCustomers]=useState([]);
@@ -7,6 +7,7 @@ function CustomerPage() {
     const[editingId,setEditingId]=useState(null);
     const[loading,setLoading]=useState(true);
     const[error,setError]=useState("");
+    const[searchLastName,setSearchLastName]=useState("");
     const[form,setForm]=useState({
       firstName:"",
       lastName:"",
@@ -109,6 +110,23 @@ function CustomerPage() {
         }
     }
 
+   async function searchCustomer(){
+     if(searchLastName.trim() ===""){
+      setMessage("please enter the last name to search");
+      return;
+     }
+    try {
+      const response=await getCustomerByLastName(searchLastName);
+      setCustomers(response.data);
+      setError("");
+      setMessage("");
+      
+      
+    } catch (error) {
+      setMessage(error.response?.data.error || error.message);
+    }
+   }
+
     useEffect(()=>{
        getCustomers();
       },[]);  
@@ -190,6 +208,14 @@ function CustomerPage() {
        </form>
         <p style={{color:'green'}}>{message}</p>
 
+        <input type='text' 
+        placeholder='search by lastName'
+        value={searchLastName}
+        onChange={(e)=>setSearchLastName(e.target.value)}/><br/>
+        <button  onClick={searchCustomer}>search</button> <button 
+        onClick={async ()=>{setSearchLastName(""); await getCustomers();}}>Show All</button>
+
+
      <table border="1">
             <thead>
                 <tr>
@@ -203,7 +229,14 @@ function CustomerPage() {
                 </tr>
             </thead>
             <tbody>
-                {customers.map(customer=>(
+                {
+                  customers.length===0 ?(
+                    <tr>
+                      <td colSpan="7">no customer found</td>
+                    </tr>
+                  ):(
+                
+                customers.map(customer=>(
                     <tr key={customer.id}>
                         <td>{customer.id}</td>
                         <td>{customer.firstName}</td>
@@ -215,7 +248,7 @@ function CustomerPage() {
                             <button onClick={()=>editCustomers(customer)}>Edit</button> <button onClick={()=>removeCustomer(customer.id)}>Delete</button>
                         </td>
                     </tr>
-                ))}
+                )))}
             </tbody>
         </table>
     
