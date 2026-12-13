@@ -9,3 +9,4 @@ export const getCustomerByLastName=(text)=>api.get("/customers/by-last-name",{
         lastName:text
     }
 });
+export const getCustomerOfWasher=(washerId)=>api.get(`/customers/of-washer/${washerId}`);

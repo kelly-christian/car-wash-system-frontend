@@ -11,6 +11,8 @@ import WashPackage from './pages/WashPackage'
 import NotFoundPage from './pages/NotFoundPage'
 import CustomerPage from './pages/CustomerPage'
 import WasherPage from './pages/WasherPage'
+import WasherDetailPage from './pages/WasherDetailPage'
+import { Toaster } from 'sonner'
 
 function App() {
   
@@ -27,10 +29,11 @@ function App() {
         <Route path='wash-jobs' element={<WashJob/>}/>
         <Route path='wash-packages' element={<WashPackage/>}/>
         <Route path='*' element={<NotFoundPage/>}/>
+        <Route path='washers/:id' element={<WasherDetailPage/>}/>
       </Route> 
       
     </Routes>
-      
+      <Toaster position="top-right" richColors />
     </>
   )
 }
