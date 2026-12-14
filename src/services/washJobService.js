@@ -14,3 +14,8 @@ export const updateWashJob=(id,data,customerId,washerId)=>api.put(`/wash-jobs/up
     }
 });
 export const deleteWashJob=(id)=>api.delete(`/wash-jobs/delete/${id}`);
+export const getJobsByStatus=(status)=>api.get("/wash-jobs/by-status",{
+    params:{
+        status:status
+    }
+})

@@ -6,13 +6,14 @@ import Layout from './components/Layout'
 import JobCharge from './pages/JobCharge'
 import WashBay from './pages/WashBay'
 import Washer from './pages/WasherPage'
-import WashJob from './pages/WashJob'
+import WashJob from './pages/WashJobPage'
 import WashPackage from './pages/WashPackage'
 import NotFoundPage from './pages/NotFoundPage'
 import CustomerPage from './pages/CustomerPage'
 import WasherPage from './pages/WasherPage'
 import WasherDetailPage from './pages/WasherDetailPage'
 import { Toaster } from 'sonner'
+import WashJobPage from './pages/WashJobPage'
 
 function App() {
   
@@ -26,7 +27,7 @@ function App() {
         <Route path='job-charges' element={<JobCharge/>}/>
         <Route path='wash-bays' element={<WashBay/>}/>
         <Route path='washers' element={<WasherPage/>}/>
-        <Route path='wash-jobs' element={<WashJob/>}/>
+        <Route path='wash-jobs' element={<WashJobPage/>}/>
         <Route path='wash-packages' element={<WashPackage/>}/>
         <Route path='*' element={<NotFoundPage/>}/>
         <Route path='washers/:id' element={<WasherDetailPage/>}/>
