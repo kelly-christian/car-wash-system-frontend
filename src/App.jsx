@@ -14,6 +14,7 @@ import WasherPage from './pages/WasherPage'
 import WasherDetailPage from './pages/WasherDetailPage'
 import { Toaster } from 'sonner'
 import WashJobPage from './pages/WashJobPage'
+import WashJobFormPage from './pages/WashJobFormPage'
 
 function App() {
   
@@ -31,6 +32,8 @@ function App() {
         <Route path='wash-packages' element={<WashPackage/>}/>
         <Route path='*' element={<NotFoundPage/>}/>
         <Route path='washers/:id' element={<WasherDetailPage/>}/>
+        <Route path='job' element={<WashJobFormPage/>}/>
+
       </Route> 
       
     </Routes>
