@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { createWashJob, deleteWashJob, getAllWashJobs, getJobsByStatus, updateWashJob } from '../services/washJobService'
+import { createWashJob, deleteWashJob, getAllWashJobs, getJobsByStatus, updateStatus, updateWashJob } from '../services/washJobService'
 import { Link } from 'react-router';
+import { toast } from 'sonner';
 
 function WashJobPage() {
      const[washJobs,setWashJobs]=useState([]);
@@ -8,9 +9,6 @@ function WashJobPage() {
      const[error,setError]=useState("");
      const[status,setStatus]=useState("ALL");
 
-    //  const[packageName,setPackageName]=useState("");
-    //  const[message,setMessage]=useState("");
-    //  const[editingId,setEditingId]=useState(null);
      
   async function loadWashJobs(status){
    try{
@@ -30,6 +28,36 @@ function WashJobPage() {
    finally{
        setLoading(false);
        }
+   }
+
+   async function changeStatus(id,newStatus){
+      try {
+         const response=await updateStatus(id,newStatus);
+          toast.success(response.data);
+          loadWashJobs(status)
+        
+      } catch (error) {
+        toast.error(error.response?.data || "status can not be updated");
+      }
+
+   }
+
+   async function removeWashJob(id){
+      const confirmDelete=window.confirm("Are you sure you want delete a washJob");
+
+      if(!confirmDelete){
+        return;
+      }
+
+      try {
+         const response=await deleteWashJob(id);
+         toast.success(response.data);
+         loadWashJobs(status);
+        
+      } catch (error) {
+        toast.error(error.response?.data || "washJob can not be deleted");
+        
+      }
    }
 
    useEffect(()=>{
@@ -66,6 +94,7 @@ function WashJobPage() {
                   <th>Washer</th>
                   <th>Vehicle Type</th>
                   <th>Status</th>
+                  <th>Actions</th>
                   
             </tr>
        </thead>
@@ -76,7 +105,7 @@ function WashJobPage() {
                         <td>{e.customers?.firstName}</td>
                         <td>{e.washers?.firstName}</td>
                         <td>{e.vehicleType}</td>
-                        <th><span className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                        <td><span className={`px-3 py-1 rounded-full text-sm font-semibold ${
                                  e.status === "BOOKED"
                                  ? "bg-orange-100 text-orange-700"
                                  : e.status === "IN_PROGRESS"
@@ -88,7 +117,27 @@ function WashJobPage() {
                                 }`}>
                           
                               {e.status}
-                          </span></th>
+                          </span></td>
+                        <td>
+                          {e.status==="BOOKED" &&(
+                            <> 
+                             <button onClick={()=>changeStatus(e.id,"IN_PROGRESS")}>IN_PROGRESS</button> 
+                             <button onClick={()=>changeStatus(e.id,"CANCELED")}>CANCELED</button>
+                             </>
+
+                          )}
+
+                          {e.status==="IN_PROGRESS" &&(
+                            <> 
+                             <button onClick={()=>changeStatus(e.id,"FINISHED")}>FINISHED</button> 
+                             <button onClick={()=>changeStatus(e.id,"CANCELED")}>CANCELED</button>
+                             </>
+
+                          )}
+
+                          <button onClick={()=>removeWashJob(e.id)}>Delete</button>
+
+                        </td>
                            
                    </tr>
                ))}

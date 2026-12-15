@@ -32,7 +32,8 @@ function App() {
         <Route path='wash-packages' element={<WashPackage/>}/>
         <Route path='*' element={<NotFoundPage/>}/>
         <Route path='washers/:id' element={<WasherDetailPage/>}/>
-        <Route path='job' element={<WashJobFormPage/>}/>
+        <Route path='wash-jobs/new' element={<WashJobFormPage/>}/>
+        
 
       </Route> 
       

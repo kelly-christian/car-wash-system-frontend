@@ -19,3 +19,8 @@ export const getJobsByStatus=(status)=>api.get("/wash-jobs/by-status",{
         status:status
     }
 })
+export const updateStatus=(id,status)=>api.patch("/wash-jobs/"+id+"/status",null,{
+    params:{
+        newStatus:status
+    }
+})
