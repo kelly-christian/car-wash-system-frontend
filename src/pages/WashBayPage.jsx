@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { createWashBay, deleteWashBay, getAllWashBays, getFreeWashBays, updateWashBay } from '../services/washBayService'
 
-function WashBay() {
+function WashBayPage() {
     const[washBays,setWashBays]=useState([]);
     const[loading,setLoading]=useState(true);
     const[error,setError]=useState("");
@@ -17,7 +17,7 @@ function WashBay() {
           setWashBays(response.data);
     
     }catch(error){
-         setError("can not reach the server please make sure server is running");
+         setError("Cannot reach the server...");
     
      }
     finally{
@@ -92,7 +92,7 @@ function WashBay() {
        },[]);  
        
     if(loading){
-         return <h2>loading</h2>
+         return <h2>Loading...</h2>
        }
  
     if(error){
@@ -113,7 +113,7 @@ function WashBay() {
         onChange={(e)=>setBayName(e.target.value)} 
         value={bayName} required/><br/>
 
-        <button type='submit'>{editingId ===null ? " save" :"update"}</button>
+        <button type='submit'>{editingId ===null ? " save" :"Update"}</button>
         {
             editingId !== null && (<button type='button'
             onClick={()=>{
@@ -157,4 +157,4 @@ function WashBay() {
   )
 }
 
-export default WashBay
+export default WashBayPage

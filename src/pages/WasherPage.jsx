@@ -27,7 +27,7 @@ function WasherPage() {
           setWashers(response.data);
               
        } catch (error) {
-          setError("can not reach the server please make sure server is running");
+          setError("Cannot reach the server...");
          }
        finally{
         setLoading(false);
@@ -40,7 +40,7 @@ function WasherPage() {
          setWashBays(response.data);
               
        } catch (error) {
-          setError("can not reach the server please make sure server is running");
+          setError("Cannot reach the server...");
          }
      finally{
         setLoading(false);
@@ -52,7 +52,7 @@ function WasherPage() {
         setWashPackages(response.data);
               
        } catch (error) {
-          setError("can not reach the server please make sure server is running");
+          setError("Cannot reach the server...");
          }
     finally{
         setLoading(false);
@@ -94,13 +94,13 @@ function WasherPage() {
       }
    }   
 
-   function updateWashers(washer){
+   function updateWashers(p){
       setEditingWasherId(washer.id);
-      setFName(washer.firstName);
-      setLName(washer.lastName);
-      setPhon(washer.phone);
-      setWashBayId(washer.washBays?.id || "");
-      setWashPackageIds(washer.washPackages?.map(packages=>packages.id) || []);
+      setFName(p.firstName);
+      setLName(p.lastName);
+      setPhon(p.phone);
+      setWashBayId(p.washBays?.id || "");
+      setWashPackageIds(p.washPackages?.map(packages=>packages.id) || []);
 
    }
 
@@ -124,7 +124,7 @@ function WasherPage() {
    },[]);
 
    if(loading){
-    return <h1> loading</h1>
+    return <h1>Loading...</h1>
    }
   if(error){
     return <h2 style={{color:'red'}}>{error}</h2>
@@ -219,19 +219,19 @@ function WasherPage() {
                 </tr>
             </thead>
             <tbody>
-                {washers.map(washer=>(
-                    <tr key={washer.id}>
-                        <td>{washer.id}</td>
-                        <td><Link to={"/washers/"+washer.id}>{washer.firstName}</Link></td>
-                        <td>{washer.lastName}</td>
-                        <td>{washer.phone}</td>
-                        <td>{washer.washBays ?
-                         washer.washBays.bayNumber :"-"}</td>
+                {washers.map(p=>(
+                    <tr key={p.id}>
+                        <td>{p.id}</td>
+                        <td><Link to={"/washers/"+p.id}>{p.firstName}</Link></td>
+                        <td>{p.lastName}</td>
+                        <td>{p.phone}</td>
+                        <td>{p.washBays ?
+                         p.washBays.bayNumber :"-"}</td>
 
-                        <td>{washer.washPackages?.map(packages=>packages.name).join(",") || "-"}</td>
+                        <td>{p.washPackages?.map(c=>c.name).join(", ")}</td>
 
                         <td>
-                          <button onClick={()=>updateWashers(washer)}>Edit</button> <button onClick={()=>removeWasher(washer.id)}>Delete</button>
+                          <button onClick={()=>updateWashers(p)}>Edit</button> <button onClick={()=>removeWasher(p.id)}>Delete</button>
                         </td>
 
                         

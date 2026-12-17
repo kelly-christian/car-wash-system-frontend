@@ -15,7 +15,7 @@ export const updateWasher=(id,data,washBayId,washPackageIds)=>api.put(`/washers/
 });
 export const deleteWasher=(id)=>api.delete(`/washers/delete/${id}`);
 export const getOneWasher=(id)=>api.get(`/washers/${id}`);
-export const addWashPackage=(id,chosenId)=>api.put("/washers/"+ id +"/wash-package/"+ chosenId);
+export const addWashPackage=(id,chosenId)=>api.put("/washers/"+ id +"/wash-packages/"+ chosenId);
 export const changeWashBay=(id,chosenNumber)=>api.patch("washers/"+id+"/wash-bay",null,{
     params:{
         bayNumber:chosenNumber

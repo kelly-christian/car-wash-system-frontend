@@ -3,9 +3,9 @@ import React from 'react'
 function HomePage() {
   return (
     <div>
-        <h1>Welcome to the car management system</h1>
-        <p>Manage your car operations easily.
-            you can customers,washers,wash jobs,and jobs charges.
+        <h1>Welcome to Car Wash System</h1>
+        <p> Car Wash System helps manage customers, washers, wash packages,
+        wash bays, wash jobs, and job charges efficiently.
         </p>
     </div>
   )

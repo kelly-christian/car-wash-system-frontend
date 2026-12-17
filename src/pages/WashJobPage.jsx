@@ -22,7 +22,7 @@ function WashJobPage() {
         }
         setWashJobs(response.data);
     }catch(error){
-          setError("can not reach the server please make sure server is running");
+          setError("Cannot reach the server...");
      
       }
    finally{
@@ -43,7 +43,7 @@ function WashJobPage() {
    }
 
    async function removeWashJob(id){
-      const confirmDelete=window.confirm("Are you sure you want delete a washJob");
+      const confirmDelete=window.confirm("Are you sure you want delete a wash job");
 
       if(!confirmDelete){
         return;
@@ -65,7 +65,7 @@ function WashJobPage() {
      },[status]);  
          
   if(loading){
-      return <h2>loading</h2>
+      return <h2>Loading...</h2>
     }
    
   if(error){
@@ -83,7 +83,7 @@ function WashJobPage() {
         <option value="BOOKED">BOOKED</option>
         <option value="IN_PROGRESS">IN-PROGRESS</option>
         <option value="FINISHED">FINISHED</option>
-        <option value="CANCELED">CANCELED</option>
+        <option value="CANCELLED">CANCELLED</option>
       </select>
 
      <table border="1" cellPadding="10">
@@ -122,7 +122,7 @@ function WashJobPage() {
                           {e.status==="BOOKED" &&(
                             <> 
                              <button onClick={()=>changeStatus(e.id,"IN_PROGRESS")}>IN_PROGRESS</button> 
-                             <button onClick={()=>changeStatus(e.id,"CANCELED")}>CANCELED</button>
+                             <button onClick={()=>changeStatus(e.id,"CANCELLED")}>CANCELLED</button>
                              </>
 
                           )}
@@ -130,7 +130,7 @@ function WashJobPage() {
                           {e.status==="IN_PROGRESS" &&(
                             <> 
                              <button onClick={()=>changeStatus(e.id,"FINISHED")}>FINISHED</button> 
-                             <button onClick={()=>changeStatus(e.id,"CANCELED")}>CANCELED</button>
+                             <button onClick={()=>changeStatus(e.id,"CANCELLED")}>CANCELLED</button>
                              </>
 
                           )}

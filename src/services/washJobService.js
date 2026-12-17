@@ -24,3 +24,4 @@ export const updateStatus=(id,status)=>api.patch("/wash-jobs/"+id+"/status",null
         newStatus:status
     }
 })
+export const getOneWashJob=(id)=>api.get("/wash-jobs/"+id);

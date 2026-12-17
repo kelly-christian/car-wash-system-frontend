@@ -7,7 +7,7 @@ import { getAllWashPackages } from '../services/washPackageService';
 import { getFreeWashBays } from '../services/washBayService';
 
 function WasherDetailPage() {
-    const {id}=useParams();
+    const { id }=useParams();
     const[washer,setWasher]=useState(null);
     const[customers,setCustomers]=useState([]);
     const[loading,setLoading]=useState(true);
@@ -27,7 +27,7 @@ function WasherDetailPage() {
 
     }catch(error){
     
-       setError(error.response?.data?.message || "can not reach the server" ); 
+       setError(error.response?.data?.message || "Cannot reach the server" ); 
    }
    finally{
     setLoading(false);
@@ -100,7 +100,7 @@ async function handleChangeWashBay(){
     },[id]);
 
     if(loading){
-        return <h2>Loading</h2>
+        return <h2>Loading...</h2>
     }
 
     if(error){
@@ -111,7 +111,7 @@ async function handleChangeWashBay(){
   return (
     <div>
         <h2>Washer Detail</h2>
-        <Link to="/washers">Back to Washer</Link>
+        <Link to="/washers">Back to washers</Link>
         <p>ID:{washer.id}</p>
         <p>firstName:{washer.firstName}</p>
         <p>lastName:{washer.lastName}</p>
@@ -143,7 +143,7 @@ async function handleChangeWashBay(){
                     </option>
                 ))}    
 
-        </select> <button onClick={handleChangeWashBay}>Change WashBay</button>
+        </select> <button onClick={handleChangeWashBay}>Change wash bay</button>
 
         
 

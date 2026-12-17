@@ -28,7 +28,7 @@ function WashJobFormPage() {
             
        
         }catch(error){
-             setError("can not reach the server please make sure server is running");
+             setError("Cannot reach the server...");
        
          }
      finally{
@@ -96,7 +96,7 @@ function WashJobFormPage() {
             ))}
 
         </select><br/>
-        <button type='submit'>save WashJob</button><br/>
+        <button type='submit'>save Wash Job</button><br/>
         <p style={{color:'red'}}>{message}</p>
 
         </form>

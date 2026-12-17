@@ -30,7 +30,7 @@ function CustomerPage() {
        setError("");
       
        } catch (error) {
-          setError("can not reach the server please make sure server is running");
+          setError("Cannot reach the server...");
           }    
 
     finally{
@@ -132,7 +132,7 @@ function CustomerPage() {
       },[]);  
           
     if(loading){
-       return <h2>loading</h2>
+       return <h2>Loading...</h2>
     }
     
     if(error){
@@ -187,7 +187,7 @@ function CustomerPage() {
         /><br/>
 
 
-        <button type='submit'>{editingId ===null ? " save" :"update"}</button>
+        <button type='submit'>{editingId ===null ? " save" :"Update"}</button>
         {
             editingId !== null && (<button type='button'
             onClick={()=>{
@@ -209,11 +209,11 @@ function CustomerPage() {
         <p style={{color:'green'}}>{message}</p>
 
         <input type='text' 
-        placeholder='search by lastName'
+        placeholder='Search by lastName'
         value={searchLastName}
         onChange={(e)=>setSearchLastName(e.target.value)}/><br/>
-        <button  onClick={searchCustomer}>search</button> <button 
-        onClick={async ()=>{setSearchLastName(""); await getCustomers();}}>Show All</button>
+        <button  onClick={searchCustomer}>Search</button> <button 
+        onClick={async ()=>{setSearchLastName(""); await getCustomers();}}>Show all</button>
 
 
      <table border="1">
@@ -232,7 +232,7 @@ function CustomerPage() {
                 {
                   customers.length===0 ?(
                     <tr>
-                      <td colSpan="7">no customer found</td>
+                      <td colSpan="7">No customer found</td>
                     </tr>
                   ):(
                 

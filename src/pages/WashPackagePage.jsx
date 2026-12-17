@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { createWashPackage, deleteWashPackage, getAllWashPackages, updateWashPackage } from '../services/washPackageService'
 
-function WashPackage() {
+function WashPackagePage() {
     const[washPackages,setWashPackages]=useState([]);
     const[loading,setLoading]=useState(true);
     const[error,setError]=useState("");
@@ -15,7 +15,7 @@ function WashPackage() {
             setWashPackages(response.data);
 
          }catch(error){
-            setError("can not reach the server please make sure server is running");
+            setError("Cannot reach the server...");
 
          }
          finally{
@@ -68,7 +68,7 @@ function WashPackage() {
       },[]);  
       
       if(loading){
-        return <h2>loading</h2>
+        return <h2>Loading...</h2>
       }
 
       if(error){
@@ -82,7 +82,7 @@ function WashPackage() {
         <label>package Name:</label> <input type='text' 
         onChange={(e)=>setPackageName(e.target.value)} 
         value={packageName} required/><br/>
-        <button type='submit'>{editingId ===null ? " save" :"update"}</button>
+        <button type='submit'>{editingId ===null ? " Save" :"Update"}</button>
         {
             editingId !== null && (<button type='button'
             onClick={()=>{
@@ -90,7 +90,7 @@ function WashPackage() {
                 setPackageName("");
                 setMessage("");
             }}>
-                cancel
+                Cancel
             </button>)
         }
        </form>
@@ -120,4 +120,4 @@ function WashPackage() {
   )
 }
 
-export default WashPackage
+export default WashPackagePage
