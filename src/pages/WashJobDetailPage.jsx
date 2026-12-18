@@ -60,7 +60,7 @@ function WashJobDetailPage() {
 
   return (
     <div>
-        <Link to={"/customers"+washJob.customers.plateNumber+"/job-charges"}>See all the job charges of this customer</Link>
+        <Link to={"/customers/"+washJob.customers?.plateNumber+"/job-charges"}>See all the job charges of this customer</Link>
         <h1>Wash Job Details</h1>
         <p>job Date:{washJob.jobDate}</p>
         <p>Customer:{washJob.customers?.firstName} {washJob.customers?.lastName}</p>

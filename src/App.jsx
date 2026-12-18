@@ -15,6 +15,7 @@ import WashJobFormPage from './pages/WashJobFormPage'
 import WashPackagePage from './pages/WashPackagePage'
 import WashBayPage from './pages/WashBayPage'
 import WashJobDetailPage from './pages/WashJobDetailPage'
+import CustomerHistoryPage from './pages/CustomerHistoryPage'
 
 function App() {
   
@@ -34,7 +35,8 @@ function App() {
         <Route path='/washers/:id' element={<WasherDetailPage/>}/>
         <Route path='/wash-jobs/new' element={<WashJobFormPage/>}/>
         <Route path='/wash-jobs/:id' element={<WashJobDetailPage/>}/>
-        
+        <Route path='/customers/:plateNumber/job-charges' element={<CustomerHistoryPage/>}/>
+
 
       </Route> 
       

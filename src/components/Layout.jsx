@@ -12,7 +12,7 @@ function Layout() {
             <NavLink to="wash-packages">Wash packages</NavLink>
             <NavLink to="wash-bays">Wash bays</NavLink>
             <NavLink to="wash-jobs">Wash jobs</NavLink>
-            <NavLink to="job-charges">Job charges</NavLink>
+            {/* <NavLink to="job-charges">Job charges</NavLink> */}
             
 
 

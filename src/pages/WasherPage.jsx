@@ -95,7 +95,7 @@ function WasherPage() {
    }   
 
    function updateWashers(p){
-      setEditingWasherId(washer.id);
+      setEditingWasherId(p.id);
       setFName(p.firstName);
       setLName(p.lastName);
       setPhon(p.phone);

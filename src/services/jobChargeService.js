@@ -7,3 +7,4 @@ export const createJobCharge=(data,id)=>api.post("/job-charges/save",data,{
     }
 });
 export const deleteJobCharge=(id)=>api.delete(`/job-charges/delete/${id}`);
+export const getCustomersChages=(plateNumber)=>api.get("/job-charges/customer/"+plateNumber);

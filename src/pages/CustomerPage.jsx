@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { createCustomer, deleteCustomer, getAllCustomers, getCustomerByLastName, updateCustomer } from '../services/customerService';
+import { Link } from 'react-router';
 
 function CustomerPage() {
     const[customers,setCustomers]=useState([]);
@@ -225,6 +226,7 @@ function CustomerPage() {
                     <th>plateNumber</th>
                     <th>phone</th>
                     <th>carModel</th>
+                    <th>History</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -244,6 +246,9 @@ function CustomerPage() {
                         <td>{customer.plateNumber}</td>
                         <td>{customer.phone}</td>
                         <td>{customer.carModel}</td>
+                        <td>
+                          <Link to={"/customers/"+customer.plateNumber+"/job-charges"}>History</Link>
+                        </td>
                         <td>
                             <button onClick={()=>editCustomers(customer)}>Edit</button> <button onClick={()=>removeCustomer(customer.id)}>Delete</button>
                         </td>
